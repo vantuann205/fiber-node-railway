@@ -7,7 +7,7 @@ import urllib.error
 import urllib.request
 
 LISTEN_HOST = "::"
-LISTEN_PORT = int(os.getenv("PORT", "8227"))
+LISTEN_PORT = int(os.getenv("RPC_PROXY_PORT", "8080"))
 UPSTREAM = "http://127.0.0.1:18227"
 AUTH_TOKEN = os.getenv("RPC_AUTH_TOKEN", "").strip()
 
