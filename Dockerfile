@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     openssl \
+    python3 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL "https://github.com/nervosnetwork/fiber/releases/download/${FNN_VERSION}/fnn_${FNN_VERSION}-x86_64-linux-portable.tar.gz" -o /tmp/fnn.tar.gz \
@@ -17,6 +18,7 @@ RUN curl -fsSL "https://github.com/nervosnetwork/fiber/releases/download/${FNN_V
 
 WORKDIR /app
 COPY config.testnet.yml /app/config.testnet.yml
+COPY rpc_proxy.py /app/rpc_proxy.py
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
 
